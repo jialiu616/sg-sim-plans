@@ -1,23 +1,23 @@
 {
   "Zero1": {
-    "fingerprint": "03b614ca140f1f74",
+    "fingerprint": "6a150d2268330b00",
     "signals": {
-      "bundle": "5ac93a5fc8c8bffc",
+      "bundle": "854a2e50e9f791e3",
       "html": "5488a3e99291a3cc"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
   "CMLink": {
-    "fingerprint": "d06f35e1a49aa76f",
+    "fingerprint": "23f7824e5b177077",
     "signals": {
-      "bundle": "11f3bdc19f773f4f",
-      "html": "fae7e59f0f586a51"
+      "bundle": "b51bb317ad4ca528",
+      "html": "17186f9d7e268e8d"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
@@ -27,7 +27,7 @@
       "bundle": "bf22eba4fc179870",
       "html": "472227bbfe52d339"
     },
-    "lastChecked": "2026-12-21",
+    "lastChecked": "2026-12-28",
     "lastChanged": "2026-12-07",
     "consecutiveErrors": 0,
     "status": "unchanged"
@@ -37,20 +37,20 @@
     "signals": {
       "html": "6cf7b62ae8d86460"
     },
-    "lastChecked": "2026-12-21",
+    "lastChecked": "2026-12-28",
     "lastChanged": "2026-07-13",
-    "consecutiveErrors": 23,
+    "consecutiveErrors": 24,
     "status": "error",
     "lastError": "fetch failed"
   },
   "MyRepublic": {
-    "fingerprint": "009b05c02197e736",
+    "fingerprint": "da3c745db6e2c3f5",
     "signals": {
-      "bundle": "b0b600e879ab3058",
-      "html": "bf6f3be5ffbe0a23"
+      "bundle": "aef5ee6a0991dafe",
+      "html": "db62c7807c00d3ac"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
@@ -59,20 +59,20 @@
     "signals": {
       "html": "38f67127240b0356"
     },
-    "lastChecked": "2026-12-21",
+    "lastChecked": "2026-12-28",
     "lastChanged": "2026-08-17",
-    "consecutiveErrors": 18,
+    "consecutiveErrors": 19,
     "status": "error",
     "lastError": "HTTP 403"
   },
   "Circles.Life": {
-    "fingerprint": "d8a71301b9cb472b",
+    "fingerprint": "f36cabaee643f8e2",
     "signals": {
-      "bundle": "d8e849affad41bcf",
-      "html": "a06b44c279b444cc"
+      "bundle": "55a2537bfa1f07b9",
+      "html": "b552b8ef7594df97"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
@@ -82,86 +82,86 @@
       "bundle": "45ed52de891ffd16",
       "html": "d4c1161f72285b01"
     },
-    "lastChecked": "2026-12-21",
+    "lastChecked": "2026-12-28",
     "lastChanged": "2026-08-31",
-    "consecutiveErrors": 16,
+    "consecutiveErrors": 17,
     "status": "error",
-    "lastError": "HTTP 404"
+    "lastError": "HTTP 403"
   },
   "GOMO": {
-    "fingerprint": "8603ef153e7dd38f",
+    "fingerprint": "90769d29eb32cf98",
     "signals": {
-      "bundle": "9cb0218f0174a479",
+      "bundle": "31178faddc7f716e",
       "html": "ce511f2fc22d27d0"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
   "giga!": {
-    "fingerprint": "32687cacf486b04e",
+    "fingerprint": "960b7b44a93147f6",
     "signals": {
       "bundle": "1bf228326dbcd273",
-      "html": "1fc32eedb3f25fe5"
+      "html": "e69e9eb07d8eee07"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
   "redONE": {
-    "fingerprint": "9afe1555d424f4ed",
+    "fingerprint": "ed6cc066e5c52252",
     "signals": {
-      "bundle": "4ff286857945d871",
-      "html": "a5119b15ed804efd"
+      "bundle": "1c0d0c8d1d0e3c1c",
+      "html": "5efd0578be30d1c6"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
   "M1": {
-    "fingerprint": "f290c95f460d2b48",
+    "fingerprint": "fbfbe9a8749ecb6d",
     "signals": {
       "bundle": "e3ae8b26a57c75cc",
-      "html": "d74ea742692601a5"
+      "html": "509d1ec86d7bd6cb"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
   "Singtel": {
-    "lastChecked": "2026-12-21",
-    "consecutiveErrors": 35,
+    "lastChecked": "2026-12-28",
+    "consecutiveErrors": 36,
     "status": "error",
     "lastError": "HTTP 404"
   },
   "StarHub": {
-    "lastChecked": "2026-12-21",
-    "consecutiveErrors": 35,
+    "lastChecked": "2026-12-28",
+    "consecutiveErrors": 36,
     "status": "error",
     "lastError": "fetch failed"
   },
   "ZYM Mobile": {
-    "fingerprint": "eaaf124b222ed108",
+    "fingerprint": "a9e6b96eb1b2afa7",
     "signals": {
-      "bundle": "17b53cffe024cf53",
-      "html": "c37e8391193d5344"
+      "bundle": "79ca7a6d995f8468",
+      "html": "07eb92b8d443efe3"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   },
   "CUniq": {
-    "fingerprint": "a512847be19a2486",
+    "fingerprint": "e23e4c097c832a2b",
     "signals": {
-      "html": "457e15c574960114"
+      "html": "921a9a240e3c0e74"
     },
-    "lastChecked": "2026-12-21",
-    "lastChanged": "2026-12-21",
+    "lastChecked": "2026-12-28",
+    "lastChanged": "2026-12-28",
     "consecutiveErrors": 0,
     "status": "changed"
   }
