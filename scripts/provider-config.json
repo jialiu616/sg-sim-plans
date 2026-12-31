@@ -9,7 +9,6 @@
   { "provider": "SIMBA",        "url": "https://www.simba.sg/plans",                                          "signals": ["bundle", "html"] },
   { "provider": "GOMO",         "url": "https://www.gomo.sg/plan",                                            "signals": ["bundle", "html"] },
   { "provider": "giga!",        "url": "https://www.giga.com.sg/mobile-plans",                                "signals": ["bundle", "html"] },
-  { "provider": "redONE",       "url": "https://redonemobile.com.sg",                                         "signals": ["bundle", "html"] },
   { "provider": "M1",           "url": "https://www.m1.com.sg/mobile/plans",                                  "signals": ["bundle", "html"] },
   { "provider": "Singtel",      "url": "https://www.singtel.com/personal/products/mobile/postpaid-plans",     "signals": ["bundle", "html"] },
   { "provider": "StarHub",      "url": "https://www.starhub.com/personal/mobile-plans",                       "signals": ["bundle", "html"] },
