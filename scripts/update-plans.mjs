@@ -24,6 +24,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { fetchAllProviders } from './providers/index.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PLANS_FILE = resolve(__dirname, '../src/data/plans.ts');
@@ -229,9 +230,52 @@ function clearAllStatuses() {
   console.log('Cleared all status flags from plans.ts');
 }
 
+
+// ─── Live scraping ────────────────────────────────────────────────────────
+/**
+ * Fetch live candidates from provider sites and match them to existing
+ * plans conservatively: same provider, same dataGB, unique candidate.
+ * Only the price is auto-updated. Failed providers keep existing data
+ * and are reported — never silently overwritten.
+ */
+async function scrapeAndMatch(currentPlans) {
+  const results = await fetchAllProviders();
+  const priceUpdates = [];
+  for (const r of results) {
+    if (!r.ok) {
+      console.log(`  [SCRAPE-FAIL] ${r.provider}: ${r.error} (keeping existing data)`);
+      continue;
+    }
+    console.log(`  [SCRAPE-OK]   ${r.provider}: ${r.plans.length} candidate(s) ` +
+      r.plans.map(p => `${p.dataGB}GB@$${p.price}`).join(', '));
+    if (r.plans.length < 2) { console.log(`  [SCRAPE-WEAK] ${r.provider}: only ${r.plans.length} candidate, not auto-updating`); continue; }
+    for (const plan of currentPlans.filter(p => p.provider === r.provider)) {
+      const matches = r.plans.filter(c => c.dataGB === plan.dataSortValue);
+      if (matches.length === 1 && matches[0].price !== plan.price &&
+          Math.abs(matches[0].price - plan.price) / plan.price <= 0.4) {
+        priceUpdates.push({ id: plan.id, provider: plan.provider, planName: plan.planName, from: plan.price, to: matches[0].price });
+        plan.price = matches[0].price;
+      }
+    }
+  }
+  return priceUpdates;
+}
+
+function applyPriceUpdates(priceUpdates) {
+  if (!priceUpdates.length) return;
+  let src = readFileSync(PLANS_FILE, 'utf-8');
+  for (const u of priceUpdates) {
+    const re = new RegExp(`(id:\\s*${u.id},[\\s\\S]*?price:\\s*)[\\d.]+`);
+    const next = src.replace(re, `$1${u.to.toFixed(2)}`);
+    if (next === src) console.warn(`  [WARN] price update for id ${u.id} did not apply`);
+    src = next;
+  }
+  writeFileSync(PLANS_FILE, src);
+}
+
 // ─── Main ───────────────────────────────────────────────────────────────────
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   const apply = args.includes('--apply');
   const clear = args.includes('--clear');
@@ -252,6 +296,15 @@ function main() {
   if (currentPlans.length === 0) {
     console.error('No plans found — aborting.');
     process.exit(1);
+  }
+
+  // 1b. Live scrape (skip with --no-scrape)
+  let priceUpdates = [];
+  if (!args.includes('--no-scrape')) {
+    console.log('\nScraping provider sites...');
+    priceUpdates = await scrapeAndMatch(currentPlans);
+    for (const u of priceUpdates) console.log(`  [PRICE] ${u.provider} ${u.planName}: $${u.from} -> $${u.to}`);
+    if (!priceUpdates.length) console.log('  No confident price updates from scraping.');
   }
 
   // 2. Read snapshot
@@ -286,7 +339,7 @@ function main() {
     }
   }
 
-  if (stats.new === 0 && stats.updated === 0) {
+  if (stats.new === 0 && stats.updated === 0 && priceUpdates.length === 0) {
     console.log('No changes detected.');
     return;
   }
@@ -299,6 +352,7 @@ function main() {
 
   // 4. Apply changes
   console.log('\nApplying changes...');
+  applyPriceUpdates(priceUpdates);
   applyStatusToFile(updatedPlans);
   console.log('Updated plans.ts with status flags.');
 
@@ -310,4 +364,4 @@ function main() {
   console.log('\nDone! Review the changes with `git diff`.');
 }
 
-main();
+main().catch(e => { console.error(e); process.exit(1); });
